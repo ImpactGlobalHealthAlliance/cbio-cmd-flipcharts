@@ -6,9 +6,9 @@
 <title>CMD Care Group Flipcharts</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
 <style>
-:root{--bg:#e9ecf3;--card:#fff;--ink:#1d2440;--muted:#5a6380;--line:#d5dae6;--accent:#e3a22a;--navy:#1f2a4d;--draft-ink:#8a2a1b;--draft-bg:#fbe9e5;--draft-bar:#c0412b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a2e;--card:#1e2640;--ink:#eef1f8;--muted:#a9b1c8;--line:#323c5c;--navy:#0e1326;--draft-ink:#ffd9d0;--draft-bg:#4a1e16;--draft-bar:#e4735c}}
-:root[data-theme="dark"]{--bg:#141a2e;--card:#1e2640;--ink:#eef1f8;--muted:#a9b1c8;--line:#323c5c;--navy:#0e1326;--draft-ink:#ffd9d0;--draft-bg:#4a1e16;--draft-bar:#e4735c}
+:root{--bg:#e9ecf3;--card:#fff;--ink:#1d2440;--muted:#5a6380;--line:#d5dae6;--accent:#e3a22a;--navy:#1f2a4d;--draft-ink:#8a2a1b;--draft-bg:#fbe9e5;--draft-bar:#c0412b;--link:#1a5fd0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a2e;--card:#1e2640;--ink:#eef1f8;--muted:#a9b1c8;--line:#323c5c;--navy:#0e1326;--draft-ink:#ffd9d0;--draft-bg:#4a1e16;--draft-bar:#e4735c;--link:#8fb8ff}}
+:root[data-theme="dark"]{--bg:#141a2e;--card:#1e2640;--ink:#eef1f8;--muted:#a9b1c8;--line:#323c5c;--navy:#0e1326;--draft-ink:#ffd9d0;--draft-bg:#4a1e16;--draft-bar:#e4735c;--link:#8fb8ff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
 header{background:var(--navy);color:#fff;padding:28px 16px}
@@ -25,11 +25,17 @@ li{background:var(--card);border:1px solid var(--line);border-radius:10px;displa
 .n{flex:none;width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--accent);color:#1d2440}
 li.soon .n{background:var(--line);color:var(--muted)}
 .t{flex:1;min-width:0}
-.t a{color:var(--ink);font-weight:700;text-decoration:none}
-.t a:hover,.t a:focus-visible{text-decoration:underline}
+li{position:relative}
+.t a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--link);text-decoration-thickness:2px;text-underline-offset:4px}
+.t a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.t a:hover,.t a:focus-visible{color:var(--link)}
+li:has(a:hover){border-color:var(--link)}
+.t a:focus-visible{outline:none}
+li:has(a:focus-visible){outline:3px solid var(--link);outline-offset:2px}
 .t span{display:block;font-size:.9rem;color:var(--muted)}
 .tag{flex:none;font-size:.8rem;font-weight:700;color:var(--muted)}
 p.note{color:var(--muted);font-size:.95rem}
+p.note a{color:var(--link);font-weight:700}
 </style>
 </head>
 <body>
